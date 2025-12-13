@@ -5,6 +5,7 @@ from sensor_msgs.msg import Image # Image is the message type
 from cv_bridge import CvBridge # ROS2 package to convert between ROS and OpenCV Images
 import cv2 # Python OpenCV library
 import numpy as np
+from geometry_msgs.msg import Point 
 
 class MinimalSubscriber(Node):
     def __init__(self):
@@ -12,6 +13,7 @@ class MinimalSubscriber(Node):
         self.window_name = "camera"
         #timer zamiast listenera
         self.timer = self.create_timer(0.1, self.timer_callback)
+        self.publisher_ = self.create_publisher(Point, '/point', 10)
         self.point = None
 
     def timer_callback(self):
@@ -25,6 +27,10 @@ class MinimalSubscriber(Node):
     def draw_rectangle(self, event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN: # check if mouse event is click
             self.point = (x,y)
+            msg = Point()
+            msg.x = float(x)
+            msg.y = float(y)
+            self.publisher_.publish(msg)
 
 def main(args=None):
     rclpy.init(args=args)
