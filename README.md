@@ -10,39 +10,39 @@ Kliknięcie w oknie powoduje publikację punktu, a robot reaguje ruchem.
 ## Instalacja
 
 1. Skopiuj repozytorium do workspace ROS2:
-'''
+```bash
 cd ~/ros2_ws/src
 git clone https://github.com/JanekHorabik/Ros2-Robot-Project-niosr.git
-'''
+```
 
 2. Budowa workspace
-'''
+```bash
 cd ~/ros2_ws
 colcon build
 source install/setup.bash
-'''
+```
 
 3. Uruchamianie turtlebota
-'''
+```bash
 export TURTLEBOT3_MODEL=burger
 ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
-'''
+```
 
 4. Uruchamianie kamery
-'''
+```bash
 ros2 run camera_subscriber camera_node
-'''
+```
 
 5. Uruchamianie sterowania
-'''
+```bash
 ros2 run camera_subscriber robot.control.py
-'''
+```
 
 ## Odpalanie z launcha
 3.  
-'''
+```bash
 ros2 launch camera_subscriber robot.launch.py   
-'''
+```
 
 ---
 
