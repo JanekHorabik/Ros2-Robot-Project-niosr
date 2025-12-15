@@ -10,7 +10,7 @@ from launch_ros.actions import Node
 # 4. Uruchomienie noda 'camera_node' z pakietu camera_subscriber.
 # 5. Uruchomienie noda 'robot_control' z pakietu camera_subscriber.
 
-def f_launch():
+def generate_launch_description():
     return LaunchDescription([
         SetEnvironmentVariable('TURTLEBOT3_MODEL', 'burger'),
 
